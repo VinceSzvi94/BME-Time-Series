@@ -184,15 +184,17 @@ if prior == 1 % Normal-Wishart
     
     % Hyperparameters on inv(SIGMA) ~ W(v_prior,inv(S_prior))
     v_prior = M;             %<---- prior Degrees of Freedom (DoF) of SIGMA
-    S_prior = eye(M);            %<---- prior scale of SIGMA
+    S_prior = eye(M);        %<---- prior scale of SIGMA
     inv_S_prior = inv(S_prior);
 elseif prior == 2 % Minnesota-Whishart
     % Prior mean on VAR regression coefficients
     A_prior = [zeros(1,M); 0.9*eye(M); zeros((p-1)*M,M)];  %<---- prior mean of ALPHA (parameter matrix) 
+    % persistence could be changed from 0.9 
     a_prior = A_prior(:);               %<---- prior mean of alpha (parameter vector)
     
     % Minnesota Variance on VAR regression coefficients
     % First define the hyperparameters 'a_bar_i'
+    % a_bar hyperparamaters can be tuned
     a_bar_1 = 0.5;
     a_bar_2 = 0.5;
     a_bar_3 = 10^2;
